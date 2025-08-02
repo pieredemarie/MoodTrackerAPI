@@ -10,6 +10,10 @@ type PostgresStorage struct {
 	db *sql.DB
 }
 
+func NewPostgresStorage(db *sql.DB) *PostgresStorage {
+	return &PostgresStorage{db:db}
+}
+
 func (s* PostgresStorage) CreateUser(userLogin string,userPassword string) error {
 	hashedPass, err := bcrypt.GenerateFromPassword([]byte(userPassword),bcrypt.DefaultCost)
 
